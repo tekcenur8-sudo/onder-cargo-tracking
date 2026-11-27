@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONDER SHIPPING - Cargo Tracking</title>
+<style>
+body{margin:0;font-family:Arial;background:#f2f5f8;color:#172b45}
+header{background:#102b49;color:white;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:25px;letter-spacing:1px}
+header p{color:#c6d5e5}
+main{max-width:600px;margin:35px auto;padding:20px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 4px 18px #0001}
+input,button{box-sizing:border-box;width:100%;padding:15px;margin-top:12px;border-radius:7px;font-size:16px}
+input{border:1px solid #ccd5df}
+button{background:#e0a52b;color:#102b49;border:0;font-weight:bold;cursor:pointer}
+.result{margin-top:22px;line-height:1.8}
+.error{color:#c62828}
+footer{text-align:center;color:#718096;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>ONDER SHIPPING & LOGISTICS</h1>
+<p>International Cargo Tracking</p>
+</header>
+<main>
+<div class="card">
+<h2>Yük Takibi / Track Your Shipment</h2>
+<p>Takip kodunuzu giriniz.</p>
+<input id="code" placeholder="Örn: OND202611336">
+<button onclick="track()">SORGULA / TRACK</button>
+<div id="result" class="result"></div>
+</div>
+</main>
+<footer>ONDER SHIPPING & LOGISTICS</footer>
+<script>
+const FUNCTION_URL = "https://weqesvfqhigseldnusae.supabase.co/functions/v1/track-shipment";
+const ANON_KEY = "SUPABASE_ANON_KEY_BURAYA";
+
+async function track(){
+ const code=document.getElementById("code").value.trim();
+ const result=document.getElementById("result");
+ if(!code){result.innerHTML='<p class="error">Takip kodunu giriniz.</p>';return;}
+ result.textContent="Sorgulanıyor...";
+ try{
+  const response=await fetch(FUNCTION_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "apikey":ANON_KEY,
+    "Authorization":"Bearer "+ANON_KEY
+   },
+   body:JSON.stringify({tracking_code:code})
+  });
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error||"Sorgulama başarısız.");
+  const s=data.shipment;
+  result.innerHTML=`
+   <h3>Gönderi Bilgileri</h3>
+   <p><b>Takip Kodu:</b> ${s["TRACKING CODE"]||"-"}</p>
+   <p><b>Durum:</b> ${s.STATUS||"-"}</p>
+   <p><b>Konum:</b> ${s.LOCATION||"-"}</p>
+   <p><b>Tahmini Teslimat:</b> ${s.ETA||"-"}</p>
+   <p><b>Gümrük:</b> ${s["CUSTOMS CLEARANCE"]||"-"}</p>
+   <p><b>Araç / Konteyner:</b> ${s["CONTAINER/TRAILER NUMBER"]||"-"}</p>
+   <p><b>Son Güncelleme:</b> ${s["UPDATE TIME"]||"-"}</p>
+   <p><b>Not:</b> ${s.NOTES||"-"}</p>`;
+ }catch(e){
+  result.innerHTML='<p class="error">'+e.message+'</p>';
+ }
+}
+</script>
+</body>
+</html>
