@@ -1,75 +1,239 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ONDER SHIPPING - Cargo Tracking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONDER Shipping & Logistics | Cargo Tracking</title>
+
 <style>
-body{margin:0;font-family:Arial;background:#f2f5f8;color:#172b45}
-header{background:#102b49;color:white;padding:28px 18px;text-align:center}
-header h1{margin:0;font-size:25px;letter-spacing:1px}
-header p{color:#c6d5e5}
-main{max-width:600px;margin:35px auto;padding:20px}
-.card{background:white;padding:25px;border-radius:12px;box-shadow:0 4px 18px #0001}
-input,button{box-sizing:border-box;width:100%;padding:15px;margin-top:12px;border-radius:7px;font-size:16px}
-input{border:1px solid #ccd5df}
-button{background:#e0a52b;color:#102b49;border:0;font-weight:bold;cursor:pointer}
-.result{margin-top:22px;line-height:1.8}
-.error{color:#c62828}
-footer{text-align:center;color:#718096;padding:25px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    linear-gradient(rgba(5,16,35,.78), rgba(5,16,35,.88)),
+    url('./onder-background.jpg') center/cover no-repeat fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+  background: rgba(8,22,43,.88);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 18px;
+  padding: 42px 28px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.4);
+}
+
+.brand {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: #d6ad55;
+  margin-bottom: 8px;
+}
+
+.company {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #fff;
+  margin-bottom: 35px;
+}
+
+h1 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #c5d0df;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #718096;
+  background: #fff;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  background: #c69b42;
+  color: #07172d;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e0b95f;
+}
+
+#result {
+  text-align: left;
+  margin-top: 25px;
+}
+
+.result-card {
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 10px;
+  padding: 18px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.result-card strong {
+  color: #e0b95f;
+}
+
+.message {
+  text-align: center;
+  color: #ffd37a;
+  padding: 12px;
+}
+
+.footer {
+  margin-top: 30px;
+  color: #9eafc4;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
 </style>
 </head>
+
 <body>
-<header>
-<h1>ONDER SHIPPING & LOGISTICS</h1>
-<p>International Cargo Tracking</p>
-</header>
-<main>
-<div class="card">
-<h2>Yük Takibi / Track Your Shipment</h2>
-<p>Takip kodunuzu giriniz.</p>
-<input id="code" placeholder="Örn: OND202611336">
-<button onclick="track()">SORGULA / TRACK</button>
-<div id="result" class="result"></div>
+<div class="container">
+
+  <div class="brand">ONDER</div>
+  <div class="company">SHIPPING AND LOGISTICS CO.</div>
+
+  <h1>CARGO TRACKING</h1>
+  <div class="subtitle">
+    Track your shipment worldwide
+  </div>
+
+  <input
+    type="text"
+    id="trackingCode"
+    placeholder="Enter your tracking code"
+    autocomplete="off"
+  >
+
+  <button id="trackButton" onclick="trackShipment()">
+    TRACK SHIPMENT
+  </button>
+
+  <div id="result"></div>
+
+  <div class="footer">
+    ONDER SHIPPING AND LOGISTICS CO. © 2026
+  </div>
+
 </div>
-</main>
-<footer>ONDER SHIPPING & LOGISTICS</footer>
+
 <script>
-const FUNCTION_URL = "https://weqesvfqhigseldnusae.supabase.co/functions/v1/track-shipment";
+const FUNCTION_URL =
+"https://weqesvfqhigseldnusae.supabase.co/functions/v1/track-shipment";
+
 const ANON_KEY = "SUPABASE_ANON_KEY_BURAYA";
 
-async function track(){
- const code=document.getElementById("code").value.trim();
- const result=document.getElementById("result");
- if(!code){result.innerHTML='<p class="error">Takip kodunu giriniz.</p>';return;}
- result.textContent="Sorgulanıyor...";
- try{
-  const response=await fetch(FUNCTION_URL,{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "apikey":ANON_KEY,
-    "Authorization":"Bearer "+ANON_KEY
-   },
-   body:JSON.stringify({tracking_code:code})
+async function trackShipment() {
+  const code = document.getElementById("trackingCode").value.trim();
+  const result = document.getElementById("result");
+  const button = document.getElementById("trackButton");
+
+  if (!code) {
+    result.innerHTML = '<div class="message">Please enter your tracking code.</div>';
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "SEARCHING...";
+  result.innerHTML = '<div class="message">Please wait...</div>';
+
+  try {
+    const response = await fetch(FUNCTION_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": ANON_KEY,
+        "Authorization": "Bearer " + ANON_KEY
+      },
+      body: JSON.stringify({
+        tracking_code: code
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Shipment not found.");
+    }
+
+    const s = data.shipment;
+
+    const fields = [
+      ["Tracking Code", s["TRACKING CODE"]],
+      ["Status", s["STATUS"]],
+      ["Current Location", s["LOCATION"]],
+      ["Estimated Delivery", s["ETA"]],
+      ["Customs Clearance", s["CUSTOMS CLEARANCE"]],
+      ["Container / Trailer Number", s["CONTAINER/TRAILER NUMBER"]],
+      ["Last Update", s["UPDATE TIME"]],
+      ["Notes", s["NOTES"]]
+    ];
+
+    result.innerHTML =
+      '<div class="result-card">' +
+      fields
+        .filter(([label, value]) => value !== null && value !== undefined && value !== "")
+        .map(([label, value]) =>
+          '<div><strong>' + escapeHTML(label) + ':</strong> ' +
+          escapeHTML(value) + '</div>'
+        ).join("") +
+      '</div>';
+
+  } catch (error) {
+    result.innerHTML =
+      '<div class="message">' + escapeHTML(error.message) + '</div>';
+  } finally {
+    button.disabled = false;
+    button.textContent = "TRACK SHIPMENT";
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
   });
-  const data=await response.json();
-  if(!response.ok) throw new Error(data.error||"Sorgulama başarısız.");
-  const s=data.shipment;
-  result.innerHTML=`
-   <h3>Gönderi Bilgileri</h3>
-   <p><b>Takip Kodu:</b> ${s["TRACKING CODE"]||"-"}</p>
-   <p><b>Durum:</b> ${s.STATUS||"-"}</p>
-   <p><b>Konum:</b> ${s.LOCATION||"-"}</p>
-   <p><b>Tahmini Teslimat:</b> ${s.ETA||"-"}</p>
-   <p><b>Gümrük:</b> ${s["CUSTOMS CLEARANCE"]||"-"}</p>
-   <p><b>Araç / Konteyner:</b> ${s["CONTAINER/TRAILER NUMBER"]||"-"}</p>
-   <p><b>Son Güncelleme:</b> ${s["UPDATE TIME"]||"-"}</p>
-   <p><b>Not:</b> ${s.NOTES||"-"}</p>`;
- }catch(e){
-  result.innerHTML='<p class="error">'+e.message+'</p>';
- }
 }
 </script>
+
 </body>
 </html>
