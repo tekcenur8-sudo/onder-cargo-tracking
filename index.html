@@ -184,11 +184,16 @@ async function trackShipment() {
       })
     });
 
-    const data = await response.json();
+    const raw = await response.text();
 
-    if (!response.ok) {
-      throw new Error(data.error || "Shipment not found.");
-    }
+result.innerHTML =
+  '<div class="message">HTTP STATUS: ' +
+  response.status +
+  '<br>SERVER RESPONSE: ' +
+  escapeHTML(raw) +
+  '</div>';
+
+return;
 
     const s = data.shipment;
 
