@@ -3,242 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ONDER Shipping & Logistics | Cargo Tracking</title>
+<title>ONDER Shipping & Logistics | Tracking</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;padding:25px;
+font-family:Arial,sans-serif;color:#fff;
+background:linear-gradient(rgba(5,16,35,.78),rgba(5,16,35,.9)),
+url('./onder-background.jpg') center/cover fixed;
+display:flex;align-items:center;justify-content:center
 }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: white;
-  background:
-    linear-gradient(rgba(5,16,35,.78), rgba(5,16,35,.88)),
-    url('./onder-background.jpg') center/cover no-repeat fixed;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
+.container{
+width:100%;max-width:760px;
+background:rgba(8,22,43,.94);
+border:1px solid rgba(214,173,85,.35);
+border-radius:18px;padding:35px 25px;
+box-shadow:0 15px 45px #0008
 }
-
-.container {
-  width: 100%;
-  max-width: 650px;
-  text-align: center;
-  background: rgba(8,22,43,.88);
-  border: 1px solid rgba(255,255,255,.16);
-  border-radius: 18px;
-  padding: 42px 28px;
-  box-shadow: 0 15px 45px rgba(0,0,0,.4);
+.brand{font-size:40px;font-weight:800;letter-spacing:6px;
+color:#d6ad55;text-align:center}
+.company{text-align:center;font-size:12px;
+letter-spacing:3px;margin:8px 0 30px}
+h1{text-align:center;font-size:25px}
+.subtitle{text-align:center;color:#b9c7d8;font-size:14px}
+input{
+width:100%;padding:16px;border-radius:8px;
+border:1px solid #718096;font-size:16px;margin-top:20px
 }
-
-.brand {
-  font-size: 42px;
-  font-weight: 800;
-  letter-spacing: 5px;
-  color: #d6ad55;
-  margin-bottom: 8px;
+button{
+width:100%;padding:16px;margin-top:10px;
+background:#c69b42;color:#07172d;border:0;
+border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer
 }
-
-.company {
-  font-size: 13px;
-  letter-spacing: 3px;
-  color: #fff;
-  margin-bottom: 35px;
+button:disabled{opacity:.6}
+#result{margin-top:25px}
+.message{text-align:center;color:#ffd37a;padding:15px}
+.card{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.12);
+border-radius:12px;padding:20px;margin-top:15px
 }
-
-h1 {
-  font-size: 25px;
-  margin-bottom: 10px;
+.top{display:flex;justify-content:space-between;
+align-items:center;gap:10px;flex-wrap:wrap}
+.status{
+background:#176b50;color:#b9ffdf;
+padding:7px 13px;border-radius:20px;
+font-size:12px;font-weight:bold
 }
-
-.subtitle {
-  color: #c5d0df;
-  font-size: 14px;
-  margin-bottom: 28px;
+.code{font-size:25px;color:#d6ad55;font-weight:bold;
+margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{
+background:rgba(255,255,255,.05);
+padding:14px;border-radius:9px;min-width:0
 }
-
-input {
-  width: 100%;
-  padding: 16px;
-  border-radius: 8px;
-  border: 1px solid #718096;
-  background: #fff;
-  font-size: 16px;
-  outline: none;
-  margin-bottom: 14px;
-}
-
-button {
-  width: 100%;
-  padding: 16px;
-  background: #c69b42;
-  color: #07172d;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #e0b95f;
-}
-
-#result {
-  text-align: left;
-  margin-top: 25px;
-}
-
-.result-card {
-  background: rgba(255,255,255,.09);
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 10px;
-  padding: 18px;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-}
-
-.result-card strong {
-  color: #e0b95f;
-}
-
-.message {
-  text-align: center;
-  color: #ffd37a;
-  padding: 12px;
-}
-
-.footer {
-  margin-top: 30px;
-  color: #9eafc4;
-  font-size: 11px;
-  letter-spacing: 1px;
+.label{font-size:10px;color:#9eafc4;
+letter-spacing:1px;margin-bottom:8px}
+.value{font-size:14px;font-weight:bold;
+overflow-wrap:anywhere}
+.timeline{border-left:2px solid #c69b42;
+padding:5px 0 5px 18px;margin:15px 0}
+.note{white-space:pre-line;line-height:1.7;font-size:14px}
+.footer{text-align:center;color:#9eafc4;
+font-size:10px;letter-spacing:1px;margin-top:30px}
+@media(max-width:480px){
+.container{padding:25px 16px}
+.brand{font-size:34px}
+.grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 <div class="container">
+<div class="brand">ONDER</div>
+<div class="company">SHIPPING AND LOGISTICS CO.</div>
 
-  <div class="brand">ONDER</div>
-  <div class="company">SHIPPING AND LOGISTICS CO.</div>
+<h1>CARGO TRACKING</h1>
+<div class="subtitle">Track your shipment worldwide</div>
 
-  <h1>CARGO TRACKING</h1>
-  <div class="subtitle">
-    Track your shipment worldwide
-  </div>
+<input id="trackingCode" placeholder="Enter your tracking code"
+autocomplete="off">
+<button id="trackButton" onclick="trackShipment()">TRACK SHIPMENT</button>
 
-  <input
-    type="text"
-    id="trackingCode"
-    placeholder="Enter your tracking code"
-    autocomplete="off"
-  >
+<div id="result"></div>
 
-  <button id="trackButton" onclick="trackShipment()">
-    TRACK SHIPMENT
-  </button>
-
-  <div id="result"></div>
-
-  <div class="footer">
-    ONDER SHIPPING AND LOGISTICS CO. © 2026
-  </div>
-
+<div class="footer">
+ONDER SHIPPING AND LOGISTICS CO. © 2026
+</div>
 </div>
 
 <script>
 const FUNCTION_URL =
 "https://weqesvfqhigseldnusae.supabase.co/functions/v1/track-shipment";
 
-const ANON_KEY = "sb_publishable_Ef1z_AY1OgMkG4X64U0hsA_9xrJK5kq";
+const ANON_KEY = "sb_publishable_qM2lv2_41wo05l-1EH-aOQ_takBHyNi";
 
-async function trackShipment() {
-  const code = document.getElementById("trackingCode").value.trim();
-  const result = document.getElementById("result");
-  const button = document.getElementById("trackButton");
+function safe(value){
+return value === null || value === undefined || value === ""
+? "Not available" : String(value);
+}
 
-  if (!code) {
-    result.innerHTML = '<div class="message">Please enter your tracking code.</div>';
-    return;
-  }
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#039;"
+}[c]));
+}
 
-  button.disabled = true;
-  button.textContent = "SEARCHING...";
-  result.innerHTML = '<div class="message">Please wait...</div>';
+async function trackShipment(){
+const code=document.getElementById("trackingCode").value.trim();
+const result=document.getElementById("result");
+const button=document.getElementById("trackButton");
 
-  try {
-    const response = await fetch(FUNCTION_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": ANON_KEY,
-        "Authorization": "Bearer " + ANON_KEY
-      },
-      body: JSON.stringify({
-        tracking_code: code
-      })
-    });
-
-    const raw = await response.text();
-
-result.innerHTML =
-  '<div class="message">HTTP STATUS: ' +
-  response.status +
-  '<br>SERVER RESPONSE: ' +
-  escapeHTML(raw) +
-  '</div>';
-
+if(!code){
+result.innerHTML='<div class="message">Please enter your tracking code.</div>';
 return;
-
-    const s = data.shipment;
-
-    const fields = [
-      ["Tracking Code", s["TRACKING CODE"]],
-      ["Status", s["STATUS"]],
-      ["Current Location", s["LOCATION"]],
-      ["Estimated Delivery", s["ETA"]],
-      ["Customs Clearance", s["CUSTOMS CLEARANCE"]],
-      ["Container / Trailer Number", s["CONTAINER/TRAILER NUMBER"]],
-      ["Last Update", s["UPDATE TIME"]],
-      ["Notes", s["NOTES"]]
-    ];
-
-    result.innerHTML =
-      '<div class="result-card">' +
-      fields
-        .filter(([label, value]) => value !== null && value !== undefined && value !== "")
-        .map(([label, value]) =>
-          '<div><strong>' + escapeHTML(label) + ':</strong> ' +
-          escapeHTML(value) + '</div>'
-        ).join("") +
-      '</div>';
-
-  } catch (error) {
-    result.innerHTML =
-      '<div class="message">' + escapeHTML(error.message) + '</div>';
-  } finally {
-    button.disabled = false;
-    button.textContent = "TRACK SHIPMENT";
-  }
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    }[char];
-  });
+button.disabled=true;
+button.textContent="SEARCHING...";
+result.innerHTML='<div class="message">Retrieving shipment information...</div>';
+
+try{
+const response=await fetch(FUNCTION_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":ANON_KEY,
+"Authorization":"Bearer "+ANON_KEY
+},
+body:JSON.stringify({tracking_code:code})
+});
+
+const data=await response.json();
+
+if(!response.ok) throw new Error(data.error || "Shipment not found.");
+
+const s=data.shipment;
+const status=safe(s["STATUS"]);
+const eta=s["ETA"] ? new Date(s["ETA"]).toLocaleDateString("en-GB",{
+day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"
+}) : "Not available";
+
+result.innerHTML=`
+<div class="card">
+<div class="top">
+<strong>SHIPMENT DETAILS</strong>
+<span class="status">${escapeHTML(status)}</span>
+</div>
+<div class="code">${escapeHTML(safe(s["TRACKING CODE"]))}</div>
+<div class="grid">
+<div class="item">
+<div class="label">CURRENT LOCATION</div>
+<div class="value">${escapeHTML(safe(s["LOCATION"]))}</div>
+</div>
+<div class="item">
+<div class="label">ESTIMATED DELIVERY</div>
+<div class="value">${escapeHTML(eta)}</div>
+</div>
+<div class="item">
+<div class="label">VEHICLE / CONTAINER NUMBER</div>
+<div class="value">${escapeHTML(safe(s["CONTAINER/TRAILER NUMBER"]))}</div>
+</div>
+<div class="item">
+<div class="label">CUSTOMS CLEARANCE</div>
+<div class="value">${escapeHTML(safe(s["CUSTOMS CLEARANCE"]))}</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<strong>SHIPMENT PROGRESS</strong>
+<div class="timeline">
+<div class="value">${escapeHTML(status)}</div>
+<div class="note">${escapeHTML(safe(s["NOTES"]))}</div>
+</div>
+<div class="label">LAST UPDATE</div>
+<div class="value">${escapeHTML(safe(s["UPDATE TIME"]))}</div>
+</div>`;
 }
+catch(error){
+result.innerHTML='<div class="message">'+escapeHTML(error.message)+'</div>';
+}
+finally{
+button.disabled=false;
+button.textContent="TRACK SHIPMENT";
+}
+}
+
+document.getElementById("trackingCode").addEventListener("keydown",e=>{
+if(e.key==="Enter")trackShipment();
+});
 </script>
-
 </body>
 </html>
